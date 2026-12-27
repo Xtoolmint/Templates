@@ -1,0 +1,42 @@
+# Description
+
+New template of Cartoosh, a platform for online shops. It connects the domain of a shop owner, and its www, to the shop.
+
+## Type of change
+
+- [x] New template
+- [ ] Bug fix (non-breaking change which fixes an issue in the template)
+- [ ] New feature (non-breaking change which adds functionality to the template)
+- [ ] Breaking change (fix or feature that would cause existing template behavior to be not backward compatible)
+
+# How Has This Been Tested?
+
+- [x] Template functionality checked using [Online Editor](https://domainconnect.paulonet.eu/dc/free/templateedit)
+- [x] Template file name follows the pattern `<providerId>.<serviceId>.json`
+- [x] resource URL provided with `logoUrl` is actually served by a webserver
+
+# Checklist of common problems
+
+- [x] `syncPubKeyDomain` is set
+- [x] `warnPhishing` is **not** set alongside `syncPubKeyDomain`
+- [x] `syncRedirectDomain` is set whenever the template uses `redirect_uri` in the synchronous flow
+- [x] no TXT record contains SPF content
+- [x] `txtConflictMatchingMode` is set on every TXT record that must be unique (there is no TXT record)
+- [x] no variable is used as a bare full record value unless necessary. It is necessary for the A record (`%ip%`), because the address of our servers can change. Every request is signed, so nobody else can set another address.
+- [x] no bare variable is used as the full `host` label
+- [x] no variable is used in the `host` field to create a subdomain
+- [x] `%host%` does not appear explicitly in any `host` attribute
+- [x] `essential` is set to `OnApply` where the end user may need to modify a record (not needed here)
+
+The group `www` is left out when a shop is connected to a subdomain.
+
+## Online Editor test results
+
+**Editor test link(s):**
+
+- [Test cartoosh.xtoolmint.com/shop example.com/@](https://domainconnect.paulonet.eu/dc/free/templateedit?token=H4sIAGaRMGsC%2F%2B1TTW%2FiMBD9K5GlnhpCElhTIq3UzwOtoN3drvZQocjEU7CU2MZ2oCziv%2B%2B4hAKrqnvtYU%2F%2BevM8783MmjiodMkckGxNtFELwcEMOMlIwYxTys6iF1zKSkgXFaoi4RtqxCqMIlcNDl8smIUo4DXczpTeXzXYe1kKCUHztgBjhZIkS0JSqqn6aUrEzJzTNmu33%2F%2B%2FbYWDtiiUjOxiiiQcbGGEdq9E5F6DtAGTgdr%2FFKjnYJdkwFzgZsIGXFVMSJ8EM4JNSrg%2B4jkR%2BiQLBg%2BLbsA4N2CtZ3EzZERBmPchqZe5ksVDPbmD1fWW%2BAP%2FPPY7cGGgcP9GI0oZbkn2tCZupb2LF3g9NarWh0bPlHV4OvcFUhhuH1WjA2%2BcQ2c7NI434RvL1ehieHPEtFwu90TbwwHV%2BRHPeBOS30pCvs9vjMXYyYEXhm0FjYaGcvdZLnZ4zQyrrG%2B9XeTTUeh4F%2FtE%2FF5ov%2BvSKI3TKKFJlHQo8ZmIqVQGcosrc7VBec7UEJKqLp3I2ZLtr3iRM63LFSZu8RUJj42V2071ajlzDLd%2F%2FXfgQkhyXvjshbfvmXZ4v3%2FWaXV6nLe6LKWt%2FiSmrQlwlk6KPqVn9GB8Ph6yd0Zp7yK2I0gnmB%2BXi3LJVpZs3qlsI2VbyUbMcWE%2Bp5JxiL3xvyqfrSo4gJYtgOfMw9B82krSVtp7jLtZ0su6adSLaUK7p3GcxbHXAdZtBa5xRg%2Bnk%2FBf%2Fbsv0%2FvL%2BTytv93elNNrmj7MoeyVN8Oz01F%2FaAo7qZeXtz8GX8nmD%2FB4Nm%2BmBgAA)
+- [Test cartoosh.xtoolmint.com/shop example.com/shop](https://domainconnect.paulonet.eu/dc/free/templateedit?token=H4sIAGaRMGsC%2F92TXW%2BbMBSG%2Fwqy1KsSAoTAijSpUduLaEu%2F1E1aqggZ7ARPYFPbCaVR%2FvuOCWnIVHX3u7J8fM7j856PLdK0rAqsKYq3qJJiwwiVU4JilGGphVC58wpHUTKunUyUyH73usUlRKGrzg9eFJUbltE2XOWiOpo63zteME6t7m1DpWKCo9izUSFW4ocswCfXulLxcPjx%2F0PFNB2yTHBHbVYAIVRlklW6BaG7inJlYW6J40%2BWWFqHJC2sLZ0zZRFRYsZNElgynBb0%2BoRzxqqz2JrebwILEyKpUoaicyCCIMi7DzUyG57dr9NvtLnegz%2Bpn%2FF9pIRJmul%2Fe4OXkESh%2BHmLdFOZKk7AvJJiXfULnQul4XZpGiQgXD2JTgdYtIbKjkLX3dnvlKvbyezmhFTX9RG0v%2FRQlyecxc5Gb4LT5JjfAppxkENfMYwV7TR0yC7T9sOEtTF7G0RWWOJSmSE8MJ5PIIsD5RjScvoG1t6C0PFd3%2FFCz%2FFGITKJshUXkiYKTqzXEtRruaY2KteFZgmu8dFEsgRXVdGALgWvADytO98PcieFYI3h9teXvTrZKCGZUcVMgYmP%2FXE68gbBeBQMAhqRQZqmwSAKl9EFTsfj7GLcW7DP1%2FCDZTutMwwt5Zphs1STosaNQrvdwoY%2B%2FWeSoPUKbyhJsHGFtMOB5w%2F86MkNYi%2BKA99xw%2BjLKDh33dh1jRaq9F7nFqajPxfobXk3mf568JrVXMzrm%2FNm9uDPHuX4p4i%2Bv%2BSTF30xmtdP6%2FO336uvaPcHrRez1D8FAAA%3D)
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01JsS8HCRJseHMtWWsuq1zbi
